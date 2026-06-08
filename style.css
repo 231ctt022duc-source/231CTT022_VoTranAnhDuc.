@@ -1,0 +1,352 @@
+/* RESET: Xóa khoảng cách mặc định để bố cục dễ canh chỉnh hơn. */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #faf7ff;
+    color: #31204f;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADER: Dùng Flexbox để logo nằm trái, thông tin sinh viên nằm phải. */
+.header {
+    align-items: center;
+    background: white;
+    box-shadow: 0 2px 14px rgba(124, 58, 237, 0.14);
+    display: flex;
+    height: 78px;
+    justify-content: space-between;
+    left: 0;
+    padding: 12px 28px;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 10;
+}
+
+.logo-box,
+.student-box {
+    align-items: center;
+    display: flex;
+    gap: 15px;
+}
+
+.logo {
+    background: #a78bfa;
+    border-radius: 12px;
+    color: white;
+    font-size: 26px;
+    padding: 8px;
+}
+
+.logo-box h1 {
+    font-size: 24px;
+}
+
+.logo-box p,
+.student-box p {
+    color: #6d5a93;
+}
+
+.student-box img {
+    border-radius: 50%;
+    height: 52px;
+    width: 52px;
+}
+
+/* SIDEBAR: Cố định bên trái, các mục menu xếp dọc bằng Flexbox. */
+.sidebar {
+    background: linear-gradient(180deg, #f3e8ff, #ddd6fe);
+    bottom: 60px;
+    left: 0;
+    padding: 102px 14px 18px;
+    position: fixed;
+    top: 0;
+    width: 230px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.menu-item {
+    border-radius: 8px;
+    color: #4c1d95;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+/* CLASS ACTIVE: JavaScript thêm class này vào menu được bấm để đổi màu. */
+.menu-item.active {
+    background: #c4b5fd;
+}
+
+.menu-item:hover {
+    background: #ddd6fe;
+}
+
+/* MAIN: Chừa khoảng trống cho header, sidebar và footer. */
+.main {
+    margin-left: 230px;
+    padding: 100px 26px 78px;
+}
+
+.welcome {
+    align-items: center;
+    border-bottom: 1px solid #ddd6fe;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    padding-bottom: 18px;
+}
+
+.welcome h2 {
+    margin-bottom: 8px;
+}
+
+.date-box {
+    color: #6d5a93;
+    line-height: 1.8;
+    text-align: right;
+}
+
+/* CONTENT LAYOUT: Chia phần môn học và phần thông tin bên phải. */
+.content-layout {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1fr 290px;
+}
+
+/* COURSE GRID: Mặc định 3 cột. JavaScript sẽ đổi thành 2 cột nếu MSSV có số cuối lẻ. */
+.course-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 16px;
+}
+
+.course-grid.two-columns {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.course-grid.three-columns {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.course-card {
+    background: white;
+    border: 1px solid #ddd6fe;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.12);
+    overflow: hidden;
+    padding-bottom: 12px;
+}
+
+.course-card img {
+    display: block;
+    height: 105px;
+    object-fit: cover;
+    width: 100%;
+}
+
+.course-card h3 {
+    color: #5b21b6;
+    font-size: 17px;
+    padding: 10px 14px;
+}
+
+.progress-row {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    padding: 0 14px 10px;
+}
+
+.progress {
+    background: #ede9fe;
+    border-radius: 20px;
+    flex: 1;
+    height: 8px;
+    overflow: hidden;
+}
+
+.progress span {
+    background: #a78bfa;
+    display: block;
+    height: 100%;
+}
+
+.progress-row strong {
+    color: #5b21b6;
+}
+
+.view-btn {
+    background: #c4b5fd;
+    border: 0;
+    border-radius: 6px;
+    color: #3b0764;
+    cursor: pointer;
+    display: block;
+    font-size: 15px;
+    margin: 0 auto;
+    padding: 8px 28px;
+}
+
+.view-btn:hover {
+    background: #a78bfa;
+}
+
+/* RIGHT PANEL: Khu vực hiển thị môn học đang chọn và thông báo. */
+.right-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.selected-course,
+.notice {
+    background: white;
+    border: 1px solid #ddd6fe;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.12);
+    padding: 18px;
+}
+
+.selected-course h2,
+.notice h2 {
+    color: #5b21b6;
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.big-icon {
+    background: #ede9fe;
+    border-radius: 50%;
+    color: #5b21b6;
+    font-size: 34px;
+    height: 74px;
+    line-height: 74px;
+    margin: 0 auto 16px;
+    text-align: center;
+    width: 74px;
+}
+
+.selected-course p {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+}
+
+.selected-course hr {
+    border: 0;
+    border-top: 1px solid #ddd6fe;
+    margin: 16px 0;
+}
+
+.hint {
+    color: #5b21b6;
+    line-height: 1.5;
+}
+
+.notice ul {
+    line-height: 1.8;
+    padding-left: 18px;
+}
+
+/* STATS: 4 ô thống kê dùng Flexbox theo yêu cầu đề. */
+.stats {
+    border-top: 1px solid #ddd6fe;
+    display: flex;
+    gap: 16px;
+    margin-top: 20px;
+    padding-top: 18px;
+}
+
+.stat-item {
+    align-items: center;
+    background: white;
+    border: 1px solid #ddd6fe;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.12);
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    min-height: 78px;
+    padding: 14px;
+}
+
+.stat-item {
+    font-size: 30px;
+}
+
+.stat-item span,
+.stat-item b {
+    display: block;
+    font-size: 16px;
+}
+
+.stat-item b {
+    font-size: 24px;
+}
+
+/* FOOTER: Cố định phía dưới, hiển thị thông tin sinh viên và ngày thi. */
+.footer {
+    align-items: center;
+    background: white;
+    border-top: 1px solid #ddd6fe;
+    bottom: 0;
+    display: flex;
+    height: 54px;
+    justify-content: space-around;
+    left: 230px;
+    position: fixed;
+    right: 0;
+}
+
+/* RESPONSIVE: Khi màn hình nhỏ, bố cục tự chuyển thành 1 cột để không bị vỡ. */
+@media (max-width: 1100px) {
+    .content-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 800px) {
+    .header,
+    .welcome,
+    .stats,
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+        height: auto;
+    }
+
+    .sidebar {
+        bottom: auto;
+        position: static;
+        width: 100%;
+        padding: 96px 15px 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 25px 15px 120px;
+    }
+
+    .course-grid,
+    .course-grid.two-columns,
+    .course-grid.three-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        left: 0;
+        padding: 10px 15px;
+    }
+}
